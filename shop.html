@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./mean.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="./index.html">
+                <div class="logo">
+                    <img src="./img/Screenshot_2025-11-08_160401-removebg-preview.png" alt="">
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="./index.html">🏠 Bosh sahifa</a>
+                <a href="./about.html">📊 Biz haqimizda</a>
+                <a href="./shop.html">🛒 Mahsulotlar</a>
+                <a href="#contact">📞 Aloqa</a>
+                <div class="language-selector">
+                    <button class="language-btn" onclick="toggleLanguageDropdown()">
+                        <img src="https://flagcdn.com/w40/uz.png" alt="O'zbekcha">
+                        <span id="selectedLang">O'zbekcha</span>
+                    </button>
+
+                    <div class="language-dropdown" id="languageDropdown">
+                        <div class="language-option selected" onclick="selectLanguage('uz', `O'zbekcha`, this)">
+                            <img src="https://flagcdn.com/w40/uz.png" alt="O'zbekcha">
+                            <span>O'zbekcha</span>
+                        </div>
+
+                        <div class="language-option" onclick="selectLanguage('ru', 'Русский', this)">
+                            <img src="https://flagcdn.com/w40/ru.png" alt="Русский">
+                            <span>Русский</span>
+                        </div>
+
+                        <div class="language-option" onclick="selectLanguage('en', 'English', this)">
+                            <img src="https://flagcdn.com/w40/gb.png" alt="English">
+                            <span>English</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <button class="menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="menu-logo">
+                <img width="50%" src="./img/Screenshot_2025-11-08_160401-removebg-preview.png" alt="SAFIS Logo">
+            </div>
+            <button class="close-btn" onclick="toggleMobileMenu()">✖</button>
+        </div>
+
+        <a href="./index.html" onclick="toggleMobileMenu()">🏠 Bosh sahifa</a>
+        <a href="./about.html" onclick="toggleMobileMenu()">📊 Biz haqimizda</a>
+        <a href="./shop.html" onclick="toggleMobileMenu()">🛒 Mahsulotlar</a>
+        <a href="#contact" onclick="toggleMobileMenu()">📞 Aloqa</a>
+        <div class="language-selector-mobile">
+            <div class="lang-title">Til tanlash</div>
+            <div class="language-tabs">
+                <button class="lang-tab active" onclick="selectLanguage(this, 'O\'zb')" data-lang="uzb">
+                    O'zb
+                </button>
+                <button class="lang-tab" onclick="selectLanguage(this, 'Рус')" data-lang="rus">
+                    Рус
+                </button>
+                <button class="lang-tab" onclick="selectLanguage(this, 'Eng')" data-lang="eng">
+                    Eng
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="container-new6">
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Mahsulotlarni qidiring..." id="searchInput">
+            <button class="cart-btn" onclick="showCart()">
+                🛒 Savat
+            </button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="delivery-modal" id="deliveryModal">
+        <div class="delivery-content">
+            <button class="close-modal" onclick="closeDeliveryModal()">×</button>
+
+            <div class="delivery-left">
+                <h2>Yetkazib berish usulini tanlang</h2>
+                <p>Iltimos, quyidagi ma'lumotlarni kiriting:</p>
+
+                <div id="deliveryTab" class="tab-content active">
+                    <div class="form-group">
+                        <label>Ismingiz</label>
+                        <input id="name" type="text" placeholder="Ism kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label>Familiyangiz</label>
+                        <input id="surname" type="text" placeholder="Familiya kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefon raqamingiz</label>
+                        <input id="phone" type="tel" placeholder="+998 90 123 45 67">
+                    </div>
+                    <div class="form-group">
+                        <label>Uy manzilingiz</label>
+                        <input id="address" type="text" placeholder="Masalan: Toshkent sh., Chilonzor tumani, 10-uy">
+                    </div>
+                    <button class="submit-btn" onclick="submitOrder(event, 'delivery')">Yuborish</button>
+                </div>
+            </div>
+
+            <div class="delivery-right">
+                <img src="https://safis.uz/wp-content/uploads/2017/11/Safis-bez-gaza-20L.jpg" alt="Do'kon rasmi">
+                <div class="store-info">
+                    <h3>Safis Water Store</h3>
+                    <p>Toshkent, Chilonzor-7</p>
+                    <p>Har kuni: 9:00 - 20:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="./mean.js"></script>
+
+
+    <script>
+        const products = [
+            { id: 1, name: 'Safis Premium', volume: '0.5L', description: 'Qo\'l qop uchun qulay hajm', img: 'https://safis.uz/wp-content/uploads/2018/09/Bona-92LB.jpg' },
+            { id: 2, name: 'Safis Classic', volume: '1L', description: 'Kundalik iste\'mol uchun', img: 'https://safis.uz/wp-content/uploads/2020/10/Bona-V40.jpg' },
+            { id: 3, name: 'Safis Family', volume: '1.5L', description: 'Oila uchun ideal', img: 'https://safis.uz/wp-content/uploads/2020/10/Bona-315.jpg' },
+            { id: 4, name: 'Safis Sport', volume: '2L', description: 'Sport mashg\'ulotlari uchun', img: 'https://safis.uz/wp-content/uploads/2020/10/Bona-310LA.jpg' },
+            { id: 5, name: 'Safis Mega', volume: '5L', description: 'Katta oilalar mars it', img: 'https://safis.uz/wp-content/uploads/2019/05/MODEL-DISPENSERA-216LA.jpg' }
+        ];
+
+        let extendedProducts = [];
+        let copyId = 1;
+
+        while (extendedProducts.length < 9) {
+            const original = products[(extendedProducts.length) % products.length];
+            extendedProducts.push({
+                ...original,
+                id: copyId++,
+                name: `${original.name} ${copyId - 1}`
+            });
+        }
+
+        let cart = [];
+        let quantities = {};
+        let selectedProduct = null;
+
+        extendedProducts.forEach(p => { quantities[p.id] = 1; });
+
+        function renderProducts(filter = '') {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filteredProducts = extendedProducts.filter(p =>
+                p.name.toLowerCase().includes(filter.toLowerCase()) ||
+                p.volume.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.img}" alt="${product.name}" />
+            </div>
+            <div class="product-name">${product.name}</div>
+            <div class="product-volume">${product.volume}</div>
+            <div class="product-description">${product.description}</div>
+            <div class="quantity-controls">
+                <button class="qty-btn" onclick="changeQuantity(${product.id}, -1)">-</button>
+                <span class="qty-display" id="qty-${product.id}">1</span>
+                <button class="qty-btn" onclick="changeQuantity(${product.id}, 1)">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Savatga qo'shish</button>
+        `;
+                grid.appendChild(card);
+            });
+        }
+
+        function changeQuantity(productId, change) {
+            quantities[productId] = Math.max(1, quantities[productId] + change);
+            document.getElementById(`qty-${productId}`).textContent = quantities[productId];
+        }
+
+        function addToCart(productId) {
+            const product = extendedProducts.find(p => p.id === productId);
+            const quantity = quantities[productId];
+            selectedProduct = { ...product, quantity: quantity };
+            openDeliveryModal();
+        }
+
+        function openDeliveryModal() {
+            document.getElementById('deliveryModal').classList.add('active');
+        }
+
+        function closeDeliveryModal() {
+            document.getElementById('deliveryModal').classList.remove('active');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const surname = document.getElementById('surname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            if (!name || !surname || !phone || !address) {
+                alert("Iltimos, barcha maydonlarni to‘ldiring!");
+                return;
+            }
+
+            alert(`✅ Buyurtma qabul qilindi!\n\n👤 ${name} ${surname}\n📞 ${phone}\n🏠 ${address}\n\n🧴 ${selectedProduct.name} (${selectedProduct.volume}) x${selectedProduct.quantity}\n\nTez orada siz bilan bog'lanamiz!`);
+
+            cart.push(selectedProduct);
+            updateCartCount();
+            closeDeliveryModal();
+
+            quantities[selectedProduct.id] = 1;
+            const qtyEl = document.getElementById(`qty-${selectedProduct.id}`);
+            if (qtyEl) qtyEl.textContent = 1;
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                alert('Savat bo‘sh');
+                return;
+            }
+
+            let cartContent = '🛒 Savatdagi mahsulotlar:\n\n';
+            cart.forEach((item, index) => {
+                cartContent += `${index + 1}. ${item.name} - ${item.volume} x${item.quantity}\n`;
+            });
+
+            alert(cartContent);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderProducts(e.target.value);
+        });
+
+        renderProducts();
+
+    </script>
+</body>
+
+</html>
